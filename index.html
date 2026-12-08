@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5eb">
+  <meta name="description" content="สเปรย์สมุนไพรกลิ่นสดชื่น สำหรับเติมบรรยากาศดี ๆ และช่วยลดกลิ่นไม่พึงประสงค์ในทุกวัน">
+  <title>สเปรย์สมุนไพร — สดชื่นอย่างเป็นธรรมชาติ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7f5eb;
+      --paper: #fffef9;
+      --green: #214a39;
+      --green-2: #3d694d;
+      --sage: #dce5d2;
+      --orange: #e7a35c;
+      --ink: #25342b;
+      --muted: #6f786e;
+      --line: #e6e5d9;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: "Noto Sans Thai", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green-2);
+      font-size: .79rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--orange); }
+    .section-heading { max-width: 620px; margin: 0 auto 48px; text-align: center; }
+    .section-heading h2 {
+      margin: 14px 0 12px;
+      color: var(--green);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.28;
+      letter-spacing: -.04em;
+    }
+    .section-heading p { max-width: 490px; margin: 0 auto; color: var(--muted); line-height: 1.9; }
+
+    .site-header { position: relative; z-index: 5; background: var(--cream); }
+    .nav-wrap { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--green); font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--cream); }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .main-nav { display: flex; align-items: center; gap: 34px; color: #536057; font-size: .9rem; }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--green); }
+    .nav-cta, .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: background .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+    .nav-cta:hover, .button:hover { background: #173a2b; transform: translateY(-2px); }
+    .button-light { background: var(--paper); color: var(--green); border: 1px solid var(--line); }
+    .button-light:hover { background: white; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--green); cursor: pointer; }
+
+    .hero { overflow: hidden; padding: 52px 0 82px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 42px; }
+    .hero-copy { padding: 18px 0 24px; }
+    .hero-copy h1 { max-width: 570px; margin: 21px 0 18px; color: var(--green); font-size: clamp(2.7rem, 5.3vw, 4.7rem); line-height: 1.22; letter-spacing: -.055em; }
+    .hero-copy h1 em { color: var(--green-2); font-style: normal; }
+    .hero-copy > p { max-width: 490px; margin: 0; color: var(--muted); font-size: 1.03rem; line-height: 1.95; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 28px; color: #758076; font-size: .78rem; }
+    .hero-note svg { flex: 0 0 auto; color: var(--green-2); }
+    .hero-visual { position: relative; display: grid; place-items: center; min-height: 490px; }
+    .hero-visual::before { content: ""; position: absolute; width: min(100%, 490px); aspect-ratio: 1; border-radius: 50%; background: #e9eadb; }
+    .hero-image { position: relative; width: min(100%, 510px); filter: drop-shadow(0 25px 24px rgb(52 61 43 / 9%)); }
+    .floating-note { position: absolute; right: 0; bottom: 69px; padding: 15px 20px; border: 1px solid rgb(230 229 217 / 80%); border-radius: 16px; background: rgb(255 254 249 / 92%); box-shadow: 0 12px 30px rgb(49 61 43 / 7%); color: var(--green); font-size: .85rem; }
+    .floating-note span { display: block; margin-top: 3px; color: var(--muted); font-size: .7rem; }
+
+    .benefits { padding: 88px 0 95px; background: var(--paper); }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .benefit-card { padding: 30px 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+    .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--sage); color: var(--green); }
+    .icon-box svg { width: 24px; height: 24px; }
+    .benefit-card h3 { margin: 22px 0 8px; color: var(--green); font-size: 1.15rem; }
+    .benefit-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.85; }
+
+    .ingredients { padding: 96px 0; }
+    .ingredient-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 75px; }
+    .ingredient-art { position: relative; min-height: 400px; display: grid; place-items: center; overflow: hidden; border-radius: 28px; background: #e4e9da; }
+    .ingredient-art::before, .ingredient-art::after { content: ""; position: absolute; width: 215px; height: 215px; border: 1px solid rgb(61 105 77 / 20%); border-radius: 50%; }
+    .ingredient-art::after { width: 280px; height: 280px; }
+    .ingredient-art svg { position: relative; z-index: 1; width: 195px; color: var(--green-2); }
+    .ingredient-copy .eyebrow { margin-bottom: 12px; }
+    .ingredient-copy h2 { margin: 0 0 14px; color: var(--green); font-size: clamp(2rem, 3.8vw, 2.8rem); line-height: 1.35; letter-spacing: -.04em; }
+    .ingredient-copy > p { margin: 0 0 27px; color: var(--muted); line-height: 1.9; }
+    .ingredient-list { display: grid; gap: 17px; }
+    .ingredient-item { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; }
+    .ingredient-item .number { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--green); font-family: var(--serif); font-size: 1.05rem; }
+    .ingredient-item h3 { margin: 0 0 3px; color: var(--green); font-size: .98rem; }
+    .ingredient-item p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.75; }
+
+    .odor-science { padding: 88px 0 96px; background: var(--paper); }
+    .odor-principle { max-width: 860px; margin: 0 auto 38px; padding: 25px 29px; border-left: 3px solid var(--orange); border-radius: 0 16px 16px 0; background: var(--cream); }
+    .odor-principle h3, .odor-subheading { margin: 0 0 9px; color: var(--green); font-size: 1.08rem; }
+    .odor-principle p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.9; }
+    .odor-subheading { margin: 0 0 18px; text-align: center; }
+    .odor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
+    .odor-card { padding: 22px 24px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .odor-card h4 { margin: 0 0 8px; color: var(--green); font-size: 1rem; }
+    .odor-card p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.85; }
+    .odor-role { display: inline-block; margin-bottom: 9px; padding: 4px 10px; border-radius: 99px; background: var(--sage); color: var(--green-2); font-size: .72rem; }
+
+    .how-to { padding: 88px 0 96px; background: var(--green); color: white; }
+    .how-to .section-heading h2, .how-to .section-heading p { color: white; }
+    .how-to .eyebrow { color: #d5e0d1; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow: hidden; border: 1px solid rgb(255 255 255 / 18%); border-radius: 20px; background: rgb(255 255 255 / 18%); }
+    .step { min-height: 205px; padding: 28px; background: var(--green); }
+    .step-number { color: #e7b276; font-family: var(--serif); font-size: 1rem; }
+    .step h3 { margin: 20px 0 8px; font-size: 1.08rem; }
+    .step p { margin: 0; color: #d5dfd7; font-size: .86rem; line-height: 1.85; }
+    .safety-note { max-width: 750px; margin: 24px auto 0; color: #d5dfd7; font-size: .78rem; line-height: 1.8; text-align: center; }
+
+    .product { padding: 96px 0; background: var(--paper); }
+    .product-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 44px; max-width: 930px; margin: 0 auto; padding: 25px 45px 25px 25px; border: 1px solid var(--line); border-radius: 28px; background: #fff; }
+    .product-picture { display: grid; place-items: center; min-height: 340px; border-radius: 21px; background: var(--cream); }
+    .product-picture img { width: min(100%, 290px); }
+    .product-info .eyebrow { margin-bottom: 10px; }
+    .product-info h3 { margin: 0 0 10px; color: var(--green); font-size: 1.8rem; }
+    .product-info p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.9; }
+    .product-meta { display: flex; flex-wrap: wrap; gap: 9px; margin: 19px 0 24px; }
+    .tag { padding: 7px 12px; border-radius: 99px; background: var(--cream); color: var(--green-2); font-size: .75rem; }
+    .product-info small { display: block; margin-top: 12px; color: var(--muted); font-size: .72rem; }
+
+    .faq { padding: 88px 0; }
+    .faq-list { max-width: 760px; margin: 0 auto; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { position: relative; padding: 21px 40px 21px 0; color: var(--green); font-weight: 600; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 16px; color: var(--green-2); font-size: 1.5rem; font-weight: 400; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { max-width: 670px; margin: -4px 0 20px; color: var(--muted); font-size: .88rem; line-height: 1.9; }
+
+    .contact { padding: 0 0 86px; }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 42px 48px; border-radius: 24px; background: #e6eadc; }
+    .contact-card h2 { margin: 0 0 7px; color: var(--green); font-size: clamp(1.5rem, 3vw, 2rem); }
+    .contact-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .footer { padding: 26px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer p { margin: 0; color: var(--muted); font-size: .76rem; }
+    .footer-links { display: flex; gap: 22px; color: var(--muted); font-size: .78rem; }
+    :focus-visible { outline: 3px solid #d99047; outline-offset: 4px; }
+
+    @media (max-width: 800px) {
+      .container { width: min(100% - 40px, 620px); }
+      .nav-wrap { min-height: 72px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .main-nav { position: absolute; top: 72px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 24px 20px; border-bottom: 1px solid var(--line); background: var(--cream); }
+      .main-nav.is-open { display: flex; }
+      .main-nav a { padding: 13px 0; }
+      .hero { padding: 38px 0 62px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 6px; }
+      .hero-copy { padding: 0; }
+      .hero-copy h1 { max-width: 620px; font-size: clamp(2.65rem, 9vw, 4rem); }
+      .hero-visual { min-height: min(88vw, 480px); }
+      .hero-visual::before { width: min(80vw, 410px); }
+      .hero-image { width: min(90%, 450px); }
+      .floating-note { right: 1%; bottom: 7%; }
+      .benefits, .ingredients, .how-to, .product, .faq { padding: 72px 0; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .benefit-card { display: grid; grid-template-columns: 48px 1fr; column-gap: 17px; padding: 22px; }
+      .benefit-card h3 { align-self: end; margin: 0 0 4px; }
+      .benefit-card p { grid-column: 2; }
+      .icon-box { grid-row: span 2; }
+      .ingredient-layout { grid-template-columns: 1fr; gap: 38px; }
+      .ingredient-art { min-height: 330px; }
+      .odor-grid { grid-template-columns: 1fr; }
+      .odor-science { padding: 72px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .step h3 { margin-top: 12px; }
+      .product-card { grid-template-columns: 1fr; gap: 27px; padding: 18px; }
+      .product-picture { min-height: 280px; }
+      .product-info { padding: 0 8px 8px; }
+      .contact { padding-bottom: 64px; }
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 32px 26px; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 36px); }
+      .hero-copy > p { font-size: .95rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .hero-note { align-items: flex-start; }
+      .hero-visual { min-height: 380px; }
+      .floating-note { right: 0; bottom: 4%; padding: 11px 14px; font-size: .77rem; }
+      .section-heading { margin-bottom: 34px; }
+      .ingredient-art { min-height: 280px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="กลับไปหน้าแรก">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5C11.3 4.6 6.1 7 5.2 12.1c-.6 3.2 1.8 5.6 4.8 5.1 5-.9 7.4-6.3 9.5-12.7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.2 20c2.4-4.1 5.3-6.5 9.7-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="เมนูหลัก">
+        <a href="#benefits">จุดเด่น</a>
+        <a href="#ingredients">ส่วนผสม</a>
+        <a href="#odor-science">หลักการลดกลิ่น</a>
+        <a href="#how-to">วิธีใช้</a>
+        <a href="#faq">คำถามที่พบบ่อย</a>
+      </nav>
+      <a class="nav-cta" href="#product">ดูผลิตภัณฑ์ <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="เปิดเมนู">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">ความสดชื่นจากธรรมชาติ</span>
+          <h1>ให้ทุกมุม<br>หอมละมุน <em>น่าอยู่</em></h1>
+          <p>เติมบรรยากาศดี ๆ ด้วยสเปรย์สมุนไพรกลิ่นสดชื่น ช่วยลดกลิ่นไม่พึงประสงค์ ให้บ้านและวันธรรมดารู้สึกสบายขึ้น</p>
+          <div class="hero-actions">
+            <a class="button" href="#product">รู้จักผลิตภัณฑ์ <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="#ingredients">ดูส่วนผสม</a>
+          </div>
+          <div class="hero-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.9 7.6-7 9.2-4.1-1.6-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ใช้เพื่อเพิ่มความหอมในพื้นที่ ไม่ใช่ผลิตภัณฑ์สำหรับรักษาโรค
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-image" src="product-illustration.svg" alt="ภาพประกอบขวดสเปรย์สมุนไพร วางท่ามกลางใบไม้และดอกไม้">
+          <div class="floating-note">หอมสดชื่นอย่างพอดี<span>เรียบง่าย เป็นธรรมชาติ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">คิดมาเพื่อทุกวัน</span>
+          <h2>ความสบายใจในแบบที่เรียบง่าย</h2>
+          <p>ดูแลบรรยากาศรอบตัวด้วยกลิ่นหอมที่เลือกสรร และรูปแบบที่หยิบใช้ได้สะดวกในชีวิตประจำวัน</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.4 4.6C11 4.7 6.2 7.1 5.3 12c-.6 3.2 1.7 5.5 4.6 5 4.9-.8 7.3-6.1 9.5-12.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 20c2.3-4 5.3-6.5 9.6-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <h3>แรงบันดาลใจจากสมุนไพร</h3>
+            <p>เลือกกลิ่นและส่วนผสมจากพืชที่คุ้นเคย เพื่อสร้างสัมผัสสดชื่นในพื้นที่ของคุณ</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>กลิ่นหอมสดชื่น</h3>
+            <p>กลิ่นแนวสมุนไพรให้ความรู้สึกสะอาดและผ่อนคลาย ใช้เพิ่มความหอมตามต้องการ</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8v3H8zM7 7h10v13H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 11h4m-4 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <h3>ใช้งานได้สะดวก</h3>
+            <p>ขวดสเปรย์พกพาง่าย เหมาะสำหรับเพิ่มความหอมให้ห้องหรือพื้นที่ที่ต้องการ</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ingredients" id="ingredients">
+      <div class="container ingredient-layout">
+        <div class="ingredient-art" role="img" aria-label="ภาพประกอบใบสมุนไพรสีเขียวบนพื้นหลังโทนธรรมชาติ">
+          <svg viewBox="0 0 200 200" fill="none" aria-hidden="true"><path d="M99 175c2-42-5-81-29-125" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M72 90C47 83 32 67 31 43c22 2 40 14 49 34m2 38c27-3 46-17 53-41-22-1-42 7-56 24m-12-52c14-15 33-21 56-15-9 20-25 33-47 37m21 83c-15-21-19-43-10-66 17 13 27 32 26 54" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M91 174h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ingredient-copy">
+          <span class="eyebrow">ความหอมจากพืชพรรณ</span>
+          <h2>สมุนไพรที่คุ้นเคย<br>ในกลิ่นที่ลงตัว</h2>
+          <p>เราได้แรงบันดาลใจจากพืชหอมที่ใช้กันมาอย่างยาวนาน ผสานเป็นกลิ่นสะอาด สดชื่น ใช้เติมบรรยากาศในพื้นที่ต่าง ๆ</p>
+          <div class="ingredient-list">
+            <article class="ingredient-item"><span class="number">01</span><div><h3>ตะไคร้</h3><p>กลิ่นหอมเขียวสดชื่น ให้ความรู้สึกโปร่งสบาย</p></div></article>
+            <article class="ingredient-item"><span class="number">02</span><div><h3>ผิวมะกรูด</h3><p>เติมมิติกลิ่นซิตรัส ให้บรรยากาศสดใสมีชีวิตชีวา</p></div></article>
+            <article class="ingredient-item"><span class="number">03</span><div><h3>ใบสะระแหน่</h3><p>กลิ่นเย็นนุ่มที่ช่วยเสริมความรู้สึกสะอาดสดชื่น</p></div></article>
+          </div>
+          <p style="margin:22px 0 0;font-size:.74rem">* ส่วนผสมที่แสดงเป็นตัวอย่างแนวกลิ่น โปรดตรวจสอบฉลากผลิตภัณฑ์จริงก่อนใช้</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="odor-science" id="odor-science">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">เข้าใจบทบาทของกลิ่น</span>
+          <h2>หลักการจัดการกลิ่นไม่พึงประสงค์</h2>
+          <p>สมุนไพรและวัสดุแต่ละชนิดมีวิธีช่วยเรื่องกลิ่นแตกต่างกัน</p>
+        </div>
+        <div class="odor-principle">
+          <h3>หลักการ</h3>
+          <p>กลิ่นไม่พึงประสงค์มาจากสารที่ระเหยสู่อากาศ การลดกลิ่นทำได้โดยกำจัดต้นเหตุ ดักจับสารก่อกลิ่น หรือใช้กลิ่นหอมช่วยกลบ ทั้งนี้วัสดุหอมจากพืชส่วนใหญ่ช่วยเพิ่มกลิ่นหอมมากกว่าดูดซับกลิ่นโดยตรง</p>
+        </div>
+        <h3 class="odor-subheading">คุณสมบัติและบทบาท</h3>
+        <div class="odor-grid">
+          <article class="odor-card">
+            <h4>ตะไคร้</h4>
+            <span class="odor-role">เพิ่มกลิ่นสดชื่น · ช่วยกลบกลิ่น</span>
+            <p>น้ำมันหอมระเหยมีกลิ่นเฉพาะ จึงช่วยเพิ่มกลิ่นสดชื่นและกลบกลิ่นได้</p>
+          </article>
+          <article class="odor-card">
+            <h4>ผิวมะกรูด</h4>
+            <span class="odor-role">แต่งกลิ่น · ช่วยกลบกลิ่น</span>
+            <p>มีน้ำมันหอมระเหย เช่น β-pinene และ limonene ให้กลิ่นส้มสดชื่น จึงเหมาะกับการแต่งกลิ่นหรือกลบกลิ่น</p>
+          </article>
+          <article class="odor-card">
+            <h4>ใบเตย</h4>
+            <span class="odor-role">เพิ่มกลิ่นหอม</span>
+            <p>นิยมใช้แต่งกลิ่นอาหารให้หอม จึงช่วยเพิ่มกลิ่นหอมได้ แต่ไม่มีหลักฐานในแหล่งที่พบว่าดูดซับกลิ่นไม่พึงประสงค์โดยตรง</p>
+          </article>
+          <article class="odor-card">
+            <h4>เบกกิ้งโซดา</h4>
+            <span class="odor-role">ใช้ลดกลิ่นในงานทำความสะอาดบางอย่าง</span>
+            <p>เป็นด่างอ่อนและมีการใช้ลดกลิ่นในงานทำความสะอาดบางอย่าง แต่ข้อมูลไทยที่พบไม่ได้อธิบายกลไกดูดกลิ่นโดยตรง</p>
+          </article>
+          <article class="odor-card">
+            <h4>กากกาแฟ</h4>
+            <span class="odor-role">ใช้ช่วยลดกลิ่นอับ</span>
+            <p>ใช้ช่วยลดกลิ่นอับได้ ควรทำให้แห้งสนิทก่อนนำไปวาง เพราะกากเปียกอาจเกิดเชื้อรา</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-to" id="how-to">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">ง่ายในสามขั้นตอน</span>
+          <h2>เติมความหอมได้ตามจังหวะของคุณ</h2>
+          <p>ใช้ผลิตภัณฑ์อย่างระมัดระวังและทำตามคำแนะนำบนฉลากทุกครั้ง</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">STEP 01</span><h3>เขย่าขวดเบา ๆ</h3><p>ตรวจสอบให้หัวสเปรย์อยู่ในตำแหน่งพร้อมใช้งาน</p></article>
+          <article class="step"><span class="step-number">STEP 02</span><h3>ฉีดในพื้นที่ที่ต้องการ</h3><p>ฉีดห่างจากพื้นผิวและผู้คนตามคำแนะนำบนฉลาก</p></article>
+          <article class="step"><span class="step-number">STEP 03</span><h3>ปล่อยให้กลิ่นกระจาย</h3><p>เริ่มใช้ในปริมาณน้อย แล้วปรับตามความชอบและขนาดพื้นที่</p></article>
+        </div>
+        <p class="safety-note">ข้อควรระวัง: หลีกเลี่ยงการฉีดเข้าตา ใบหน้า อาหาร และสัตว์เลี้ยง ควรทดลองบนพื้นผิวบริเวณเล็ก ๆ ก่อนใช้ และเก็บให้พ้นมือเด็ก หากเกิดการระคายเคืองให้หยุดใช้</p>
+      </div>
+    </section>
+
+    <section class="product" id="product">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">พบกับกลิ่นประจำบ้าน</span>
+          <h2>เฮอร์เบิล มิสต์</h2>
+          <p>ไอเท็มชิ้นเล็กที่ช่วยเติมความรู้สึกสดชื่นให้มุมโปรดของคุณ</p>
+        </div>
+        <article class="product-card">
+          <div class="product-picture">
+            <img src="product-illustration.svg" alt="ภาพขวดสเปรย์สมุนไพรพร้อมใบไม้ประกอบ">
+          </div>
+          <div class="product-info">
+            <span class="eyebrow">HERBAL FRESHNESS</span>
+            <h3>สเปรย์สมุนไพร</h3>
+            <p>สเปรย์กลิ่นสมุนไพรสำหรับเพิ่มความหอมในพื้นที่และช่วยลดกลิ่นไม่พึงประสงค์ ใช้งานง่ายในทุกวัน</p>
+            <div class="product-meta"><span class="tag">กลิ่นสดชื่น</span><span class="tag">รูปแบบสเปรย์</span><span class="tag">ใช้กับพื้นที่</span></div>
+            <a class="button" href="#contact">สอบถามผลิตภัณฑ์ <span aria-hidden="true">→</span></a>
+            <small>รายละเอียด ขนาด และส่วนผสม โปรดตรวจสอบจากฉลากสินค้าจริง</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">ก่อนใช้งาน</span>
+          <h2>คำถามที่พบบ่อย</h2>
+          <p>ข้อมูลเบื้องต้นเพื่อให้คุณเลือกใช้ผลิตภัณฑ์ได้อย่างเหมาะสม</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>ใช้กับร่างกายหรือเสื้อผ้าได้ไหม?</summary><p>ผลิตภัณฑ์นี้นำเสนอสำหรับเพิ่มความหอมในพื้นที่ ไม่แนะนำให้ฉีดลงบนผิวหนังหรือเสื้อผ้า เว้นแต่ฉลากผลิตภัณฑ์จริงจะระบุว่าสามารถใช้ได้</p></details>
+          <details class="faq-item"><summary>ใช้ในห้องที่มีสัตว์เลี้ยงได้หรือไม่?</summary><p>ควรหลีกเลี่ยงการฉีดใกล้สัตว์เลี้ยง และจัดให้มีอากาศถ่ายเท สัตว์แต่ละชนิดไวต่อกลิ่นต่างกัน โปรดปรึกษาสัตวแพทย์หากไม่แน่ใจ</p></details>
+          <details class="faq-item"><summary>ผลิตภัณฑ์ช่วยรักษาหรือป้องกันโรคได้ไหม?</summary><p>ไม่ใช่ ผลิตภัณฑ์นี้มีจุดประสงค์เพื่อเพิ่มความหอมและช่วยลดกลิ่นไม่พึงประสงค์เท่านั้น ไม่ได้มีไว้เพื่อวินิจฉัย รักษา บรรเทา หรือป้องกันโรค</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div><h2>สนใจผลิตภัณฑ์สมุนไพรไหม?</h2><p>สอบถามรายละเอียดผลิตภัณฑ์และวิธีเลือกใช้ให้เหมาะกับพื้นที่ของคุณ</p></div>
+          <a class="button" href="#product">กลับไปดูผลิตภัณฑ์ <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home" aria-label="กลับไปหน้าแรก"><span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5C11.3 4.6 6.1 7 5.2 12.1c-.6 3.2 1.8 5.6 4.8 5.1 5-.9 7.4-6.3 9.5-12.7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.2 20c2.4-4.1 5.3-6.5 9.7-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span></a>
+      <p>© <span id="year"></span> ความหอมเรียบง่ายในทุกวัน</p>
+      <div class="footer-links"><a href="#faq">คำถามที่พบบ่อย</a><a href="#how-to">ข้อควรระวัง</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#main-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "เปิดเมนู" : "ปิดเมนู");
+      mainNav.classList.toggle("is-open", !isOpen);
+    });
+
+    mainNav.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        mainNav.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "เปิดเมนู");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
